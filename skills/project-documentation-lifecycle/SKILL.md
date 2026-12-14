@@ -1,28 +1,33 @@
 ---
 name: project-documentation-lifecycle
-description: Establish and maintain project documentation from idea and requirements through solution design, implementation, QA, release, training, handover and operations.
+description: Build, audit, maintain and hand over traceable project documentation from idea and business case through requirements, design, development, QA, release, training and operations. Use when a user asks for a documentation pack, BRD, technical documentation, project lifecycle, user guide, handover, or documentation refresh.
 ---
-# Project Documentation Lifecycle — reconstructed edition
-The April 2026 ZIP and 40-template pack were not recovered. This is a new reconstruction of the documented lifecycle, not a copy of the original.
+# Project Documentation Lifecycle v2.0
 
-## Rules
-Check Git state, repository conventions, project stage, audience and existing documents before adding files. Reuse existing structure. Treat approved business decisions as requirements and code/tests as evidence of implementation; distinguish target design, implemented state, verified state and unresolved gaps. Do not invent architecture, approvals, test results or production status. Avoid credentials and personal data.
-Use lightweight documents for small changes; full documentation for significant business, security, integration and release changes. Every document has owner (if known), status, date/version, purpose and source/related decisions. Maintain traceability IDs from requirement → design → implementation → test → release.
+## Mission
+Deliver usable project documents and registers, not merely a list of documents. Use the 40 templates in [templates/INDEX.md](templates/INDEX.md) and route by phase and scope. This v2.0 rebuild follows the recovered April 2026 scope; it is not a byte-identical restoration of that ZIP.
 
-## Lifecycle deliverables
-1. Idea / business case: problem, objectives, success measures, scope, constraints, stakeholders, risks, feasibility and decision.
-2. Requirements: BRD, process AS-IS/TO-BE, functional/nonfunctional requirements, business rules, user stories, role/permission matrix, data requirements, acceptance criteria and decision log.
-3. Solution design: architecture, component boundaries, API and integration contract, data model/dictionary, workflow/state, security/threat review, ADRs, UI specification and migration plan.
-4. Development: repository setup, conventions, implementation tasks, configuration/environment reference without secrets, code review and dependency decisions.
-5. Testing/UAT: strategy, test cases, regression, evidence, defects, traceability and UAT approval status.
-6. Release/deployment: version, release notes, prerequisites, migration/backup/rollback, CI/CD, deployment verification, known issues and approvals.
-7. Training/handover: role-specific user guide, admin guide, onboarding, support ownership and acceptance.
-8. Operations/support: monitoring/SLA, runbook, backup/restore, incident log, change log, escalation, access review and maintenance.
+## Mandatory workflow
+1. **Inspect first:** read AGENTS.md, repository structure, current Git HEAD/status/upstream divergence, active documents, code, tests and relevant decisions. Report dirty files, conflicts, missing access and unverified sources before changing anything. Never overwrite unrelated work.
+2. **Determine context:** project, stage, audience, decision, scope, owner, delivery model, risk, intended output language and confidentiality. Reuse available evidence; ask only for materially missing information that cannot be resolved from sources.
+3. **Choose mode:** FULL PACK (all 40 documents as actual files, with missing facts marked), PHASE PACK (all applicable templates in selected phases), TARGETED (only requested documents and dependencies), AUDIT/UPDATE (inventory, gaps, stale docs, fix or propose), HANDOVER (actual implementation, release, training, ownership, operations). Do not claim phase completion because a template exists.
+4. **Plan:** read [references/lifecycle-and-gates.md](references/lifecycle-and-gates.md) and [references/document-governance.md](references/document-governance.md). Create document inventory, applicability, dependencies, evidence map, and gap/decision log. Do not force technology, format or unnecessary documentation.
+5. **Build:** instantiate applicable templates under the target project's agreed docs folder, respecting its existing conventions. Fill from verified evidence, preserve links and IDs, use explicit status and mark unknowns as UNCONFIRMED / NOT AVAILABLE / NOT APPLICABLE (with reason). CSV headers are schemas; populate only verified rows. See [references/traceability-and-qa.md](references/traceability-and-qa.md).
+6. **Validate:** check document content against requirements, implementation, actual testing and approval evidence. Review links, terminology, workflows, permission matrix, migration, rollback, data/security and support ownership where applicable. Run structural validator on the skill package when changed; validate actual generated artifacts separately.
+7. **Deliver:** output documents, index, changes, evidence, gaps, owners, recommended next actions, and review status. For release and handover, include exact verified build/version and operational blockers. Never represent a draft as approved.
 
-## Maintenance
-Inventory documents as active/draft/outdated/duplicate/archived. Verify against current repository and decisions; preserve history. Update affected documents in the same change, mark missing evidence and cross-link. For large rewrites archive rather than permanently delete without authorization.
-At handover identify owners, current versions, release evidence, known issues, support paths, rollback and unresolved risks. Never claim a sign-off not recorded.
+## Non-negotiable rules
+- Approved requirements and decisions define intended behavior; source code/tests demonstrate implementation; actual execution evidence demonstrates verified behavior. Record conflicts instead of silently choosing a winner.
+- Trace requirement → rule/permission → design → task/code → test/evidence → release. An unverified link is a gap, not coverage.
+- Authorization, privacy, audit, sensitive data, integrations, migration, backup/restore and rollback are explicit when relevant. Do not include credentials, tokens, private records or sensitive environment values in a shared repo.
+- Keep docs current in the same change when behavior changes. Preserve previous approved versions and archive outdated material without destructive deletion.
+- Do not invent test results, sign-offs, milestones, financial estimates, legal obligations or technical architecture.
+- Use existing project stack and conventions. Markdown and CSV are portable defaults; use requested output formats only when supported and verified.
+- Coordinate business clarification, implementation and UI/UX skills as appropriate; documentation does not replace code, QA, or business decisions.
 
-## Minimal reusable template
-Title | Purpose | Owner | Status/version | Scope | Sources/decisions | Content | Acceptance/evidence | Risks/open issues | Change history.
-Use tables for requirement ID, description, owner, priority, acceptance, implementation link, test ID and status.
+## Resources
+- [README](README.md) — install, usage and package scope.
+- [Template index](templates/INDEX.md) and [machine-readable manifest](templates/manifest.json).
+- [Lifecycle & gates](references/lifecycle-and-gates.md), [governance](references/document-governance.md), [traceability & QA](references/traceability-and-qa.md).
+- [Agent prompt examples](examples/agent_prompt_examples.md).
+- [Validation script](scripts/validate_package.py): python scripts/validate_package.py (from skill root).

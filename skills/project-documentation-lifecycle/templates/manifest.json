@@ -1,0 +1,816 @@
+{
+  "version": "2.0.0",
+  "template_count": 40,
+  "phase_count": 8,
+  "phases": [
+    {
+      "id": "00_Idea_And_Business_Case",
+      "title": "Idea & Business Case",
+      "gate": "Sponsor agrees on problem, scope, success metrics, feasibility and funding decision; otherwise mark discovery only."
+    },
+    {
+      "id": "01_Requirement_And_Business_Analysis",
+      "title": "Requirements & Business Analysis",
+      "gate": "Business owner confirms scope, workflow, rules, roles, acceptance and unresolved high-impact decisions."
+    },
+    {
+      "id": "02_Solution_And_Technical_Design",
+      "title": "Solution & Technical Design",
+      "gate": "Design owner reviews architecture, contracts, data, UX, security and migration risks with traceable requirements."
+    },
+    {
+      "id": "03_Development_And_Implementation",
+      "title": "Development & Implementation",
+      "gate": "Implementation is traceable, reproducible and reviewed; unresolved scope and verification gaps are visible."
+    },
+    {
+      "id": "04_Testing_And_UAT",
+      "title": "Testing & UAT",
+      "gate": "Required tests have evidence or explicit waivers; UAT and release blockers are not hidden."
+    },
+    {
+      "id": "05_Release_And_Deployment",
+      "title": "Release & Deployment",
+      "gate": "Release owner verifies readiness, deployment and rollback evidence; no production-ready claim based on CI alone."
+    },
+    {
+      "id": "06_Training_And_Handover",
+      "title": "Training & Handover",
+      "gate": "Users and support owners receive role-specific instructions, known limitations and actual acceptance evidence."
+    },
+    {
+      "id": "07_Operation_And_Support",
+      "title": "Operations & Support",
+      "gate": "Operational owners can monitor, recover, escalate and maintain the service with evidence and clear responsibilities."
+    }
+  ],
+  "templates": [
+    {
+      "id": "00-01-project-charter",
+      "phase": "00_Idea_And_Business_Case",
+      "title": "Project Charter",
+      "purpose": "Set project mandate, accountability and decision boundaries.",
+      "path": "templates/00_Idea_And_Business_Case/00-01-project-charter.md",
+      "format": "md",
+      "fields": [
+        "Problem and opportunity: current pain, affected users, baseline evidence",
+        "Objectives and measurable success: KPI, baseline, target, time horizon, owner",
+        "Scope: in scope, out of scope, constraints, dependencies",
+        "Sponsor, product owner, delivery owner and decision authority",
+        "Milestones, budget envelope and assumptions",
+        "Authorization: decision, approver, date, evidence"
+      ]
+    },
+    {
+      "id": "00-02-business-case",
+      "phase": "00_Idea_And_Business_Case",
+      "title": "Business Case",
+      "purpose": "Compare options and justify investment.",
+      "path": "templates/00_Idea_And_Business_Case/00-02-business-case.md",
+      "format": "md",
+      "fields": [
+        "Executive summary and problem baseline",
+        "Options: do nothing, buy, build, hybrid; compare fit, cost, delivery and risk",
+        "Benefits: baseline, target, measurement owner, realization timing",
+        "Costs: CAPEX/OPEX, licensing, implementation, integration, support, contingency; assumptions and currency",
+        "Financial model: cash flow, payback, ROI, sensitivity and uncertainty where appropriate",
+        "Recommendation and decision record; no invented approvals"
+      ]
+    },
+    {
+      "id": "00-03-stakeholder-raci",
+      "phase": "00_Idea_And_Business_Case",
+      "title": "Stakeholder and RACI Register",
+      "purpose": "Map stakeholders and accountability per decision or deliverable.",
+      "path": "templates/00_Idea_And_Business_Case/00-03-stakeholder-raci.csv",
+      "format": "csv",
+      "fields": [
+        "activity_id",
+        "activity",
+        "stakeholder_role",
+        "responsible",
+        "accountable",
+        "consulted",
+        "informed",
+        "decision_authority",
+        "communication_cadence",
+        "status",
+        "evidence_ref"
+      ]
+    },
+    {
+      "id": "00-04-feasibility-options",
+      "phase": "00_Idea_And_Business_Case",
+      "title": "Feasibility and Options Assessment",
+      "purpose": "Evaluate practical viability without prescribing technology.",
+      "path": "templates/00_Idea_And_Business_Case/00-04-feasibility-options.md",
+      "format": "md",
+      "fields": [
+        "Constraints: legal, security, budget, schedule, organization and technology",
+        "Options and weighted evaluation: criteria, weights, scoring evidence, sensitivity",
+        "Technical proof of concept and integration availability",
+        "Operational readiness, capacity and adoption impact",
+        "Data availability and privacy constraints",
+        "Open risks, recommendation and owner decision"
+      ]
+    },
+    {
+      "id": "00-05-risk-assumption-dependency-register",
+      "phase": "00_Idea_And_Business_Case",
+      "title": "Risk, Assumption and Dependency Register",
+      "purpose": "Maintain risk, assumption, issue and dependency tracking across all phases.",
+      "path": "templates/00_Idea_And_Business_Case/00-05-risk-assumption-dependency-register.csv",
+      "format": "csv",
+      "fields": [
+        "item_id",
+        "type",
+        "description",
+        "cause",
+        "impact",
+        "probability",
+        "severity",
+        "priority",
+        "mitigation_or_action",
+        "contingency",
+        "owner",
+        "due_date",
+        "status",
+        "evidence_ref",
+        "last_reviewed"
+      ]
+    },
+    {
+      "id": "01-01-brd",
+      "phase": "01_Requirement_And_Business_Analysis",
+      "title": "Business Requirements Document (BRD)",
+      "purpose": "Specify what the business needs and why.",
+      "path": "templates/01_Requirement_And_Business_Analysis/01-01-brd.md",
+      "format": "md",
+      "fields": [
+        "Context and objectives linked to charter",
+        "Scope and boundaries; stakeholders and personas",
+        "AS-IS pain points and target outcomes",
+        "Business requirements with BR IDs, priority, owner and acceptance measure",
+        "Business constraints, assumptions, dependencies and exclusions",
+        "Reporting, migration, training and operational needs",
+        "Open decisions, traceability and approval evidence"
+      ]
+    },
+    {
+      "id": "01-02-process-workflow",
+      "phase": "01_Requirement_And_Business_Analysis",
+      "title": "AS-IS / TO-BE Process and Workflow",
+      "purpose": "Capture end-to-end flow with actors, exceptions and state transitions.",
+      "path": "templates/01_Requirement_And_Business_Analysis/01-02-process-workflow.md",
+      "format": "md",
+      "fields": [
+        "Process trigger, inputs, outputs, start/end and actors",
+        "AS-IS diagram or Mermaid/BPMN link; bottlenecks and evidence",
+        "TO-BE diagram or link; steps, owners, gateways, handoffs",
+        "State transition table: current state, event, guard, actor, next state, side effects",
+        "Alternate flows: rejection, cancellation, timeout, delegation, rework and retry",
+        "SLA, controls, escalation, audit events and acceptance"
+      ]
+    },
+    {
+      "id": "01-03-requirement-register",
+      "phase": "01_Requirement_And_Business_Analysis",
+      "title": "Functional and Nonfunctional Requirement Register",
+      "purpose": "Track functional, nonfunctional, reporting and data requirements.",
+      "path": "templates/01_Requirement_And_Business_Analysis/01-03-requirement-register.csv",
+      "format": "csv",
+      "fields": [
+        "requirement_id",
+        "parent_br_id",
+        "type",
+        "title",
+        "description",
+        "priority",
+        "source",
+        "owner",
+        "acceptance_criteria",
+        "related_rule_ids",
+        "related_role_ids",
+        "design_ref",
+        "test_ids",
+        "status",
+        "approval_ref"
+      ]
+    },
+    {
+      "id": "01-04-business-rules-decision-log",
+      "phase": "01_Requirement_And_Business_Analysis",
+      "title": "Business Rules and Decision Log",
+      "purpose": "Version confirmed rules and decisions; identify conflicts and gaps.",
+      "path": "templates/01_Requirement_And_Business_Analysis/01-04-business-rules-decision-log.csv",
+      "format": "csv",
+      "fields": [
+        "rule_or_decision_id",
+        "type",
+        "domain",
+        "statement",
+        "scope",
+        "condition",
+        "exception",
+        "options_or_rationale",
+        "source",
+        "decision_owner",
+        "effective_date",
+        "version",
+        "status",
+        "related_requirement_ids",
+        "approval_ref"
+      ]
+    },
+    {
+      "id": "01-05-role-permission-matrix",
+      "phase": "01_Requirement_And_Business_Analysis",
+      "title": "Role and Permission Matrix",
+      "purpose": "Define explicit resource and action permissions, scope and separation of duties.",
+      "path": "templates/01_Requirement_And_Business_Analysis/01-05-role-permission-matrix.csv",
+      "format": "csv",
+      "fields": [
+        "permission_id",
+        "role",
+        "resource",
+        "action",
+        "scope",
+        "condition",
+        "allow_or_deny",
+        "field_restriction",
+        "approval_or_sod_rule",
+        "server_enforcement",
+        "audit_event",
+        "negative_test_id",
+        "owner",
+        "status"
+      ]
+    },
+    {
+      "id": "02-01-solution-architecture",
+      "phase": "02_Solution_And_Technical_Design",
+      "title": "Solution Architecture and ADR",
+      "purpose": "Describe the selected architecture and its alternatives.",
+      "path": "templates/02_Solution_And_Technical_Design/02-01-solution-architecture.md",
+      "format": "md",
+      "fields": [
+        "Architecture drivers and nonfunctional requirements",
+        "Context, container and component diagrams or links; boundaries and trust zones",
+        "Technology options and ADR: decision, alternatives, rationale, consequences, status",
+        "Deployment topology, environments, dependencies and scaling",
+        "Failure modes, resiliency, observability and capacity",
+        "Integration, data ownership, security and migration cross-references",
+        "Design review and unresolved risks"
+      ]
+    },
+    {
+      "id": "02-02-data-model-dictionary",
+      "phase": "02_Solution_And_Technical_Design",
+      "title": "Data Model and Dictionary",
+      "purpose": "Describe entities, fields, constraints, ownership and lifecycle.",
+      "path": "templates/02_Solution_And_Technical_Design/02-02-data-model-dictionary.md",
+      "format": "md",
+      "fields": [
+        "Conceptual and logical ERD links; source of truth by entity",
+        "Table/entity inventory with PK, FK, unique and tenant constraints",
+        "Field dictionary: field, type, nullability, default, validation, classification and meaning",
+        "Lifecycle, retention, archival/deletion and privacy",
+        "Migration mapping, quality rules, reconciliation and rollback",
+        "Indexing, query patterns and evidence; assumptions and approval"
+      ]
+    },
+    {
+      "id": "02-03-api-integration-contract",
+      "phase": "02_Solution_And_Technical_Design",
+      "title": "API and Integration Contract",
+      "purpose": "Define contracts and failure behavior across system boundaries.",
+      "path": "templates/02_Solution_And_Technical_Design/02-03-api-integration-contract.md",
+      "format": "md",
+      "fields": [
+        "Integration inventory: provider/consumer, data owner, auth and trust boundary",
+        "Endpoint or event contracts: method/topic, schema, examples, version, scopes and pagination",
+        "Validation, idempotency, concurrency, rate limits and timeouts",
+        "Error codes, retry/backoff, dead letter and reconciliation",
+        "Data mapping, PII redaction and observability",
+        "Compatibility, sandbox/contract tests and rollout plan"
+      ]
+    },
+    {
+      "id": "02-04-ui-ux-specification",
+      "phase": "02_Solution_And_Technical_Design",
+      "title": "UI/UX and Screen Specification",
+      "purpose": "Connect screens to user tasks, behavior and acceptance.",
+      "path": "templates/02_Solution_And_Technical_Design/02-04-ui-ux-specification.md",
+      "format": "md",
+      "fields": [
+        "Personas, tasks, information architecture and design rationale",
+        "Screen inventory: screen ID, role, route, purpose, requirements and prototype link",
+        "Screen behavior: form fields, validation, defaults, states, actions and error copy",
+        "Table, filters, navigation, responsive and accessibility rules",
+        "Permission-dependent behavior and server authorization reference",
+        "Interaction flow, visual QA viewport, screenshots and test cases"
+      ]
+    },
+    {
+      "id": "02-05-security-privacy-threat-model",
+      "phase": "02_Solution_And_Technical_Design",
+      "title": "Security, Privacy and Threat Model",
+      "purpose": "Identify threats and controls, including access, privacy and audit.",
+      "path": "templates/02_Solution_And_Technical_Design/02-05-security-privacy-threat-model.md",
+      "format": "md",
+      "fields": [
+        "Assets, sensitivity, data flows, trust boundaries and threat assumptions",
+        "Threat register: threat ID, scenario, likelihood, impact, mitigation, owner, test",
+        "Authentication, session, server authorization, tenant isolation and least privilege",
+        "Encryption, secrets, key rotation, audit logs and log redaction",
+        "Data minimization, retention, deletion, transfers and privacy obligations to verify",
+        "Abuse cases, dependency vulnerabilities, incident handling, residual risk and reviewer"
+      ]
+    },
+    {
+      "id": "03-01-development-setup",
+      "phase": "03_Development_And_Implementation",
+      "title": "Developer Setup and Environment Guide",
+      "purpose": "Enable a new developer to reproduce the supported environment.",
+      "path": "templates/03_Development_And_Implementation/03-01-development-setup.md",
+      "format": "md",
+      "fields": [
+        "Repository, branch and verified commit; prerequisites and versions",
+        "Install, build, run and local test commands verified against repository",
+        "Environment variables: names, purpose, source, required/optional; no values or secrets",
+        "Database migrations, seed/demo data and read-only source boundaries",
+        "External dependencies, test doubles and local troubleshooting",
+        "CI conventions, common failures, owner and verification evidence"
+      ]
+    },
+    {
+      "id": "03-02-implementation-backlog",
+      "phase": "03_Development_And_Implementation",
+      "title": "Implementation Backlog and Traceability",
+      "purpose": "Translate requirements into coherent delivery tasks.",
+      "path": "templates/03_Development_And_Implementation/03-02-implementation-backlog.csv",
+      "format": "csv",
+      "fields": [
+        "task_id",
+        "requirement_ids",
+        "story_or_task",
+        "component",
+        "priority",
+        "dependencies",
+        "acceptance_criteria",
+        "estimate",
+        "owner",
+        "branch",
+        "pr_or_commit",
+        "test_ids",
+        "status",
+        "blocker"
+      ]
+    },
+    {
+      "id": "03-03-coding-review-standards",
+      "phase": "03_Development_And_Implementation",
+      "title": "Coding, Git and Review Standards",
+      "purpose": "Set coding practices and evidence requirements by stack.",
+      "path": "templates/03_Development_And_Implementation/03-03-coding-review-standards.md",
+      "format": "md",
+      "fields": [
+        "Existing repository conventions and selected stack; no forced migration",
+        "Branching, commit/PR convention, review and merge gates",
+        "Style, module boundaries, error handling and logging",
+        "Secure coding, permission enforcement, input validation and secrets",
+        "Testing levels, dependency checks, migrations and rollback",
+        "Review checklist: changed scope, evidence, docs and unresolved findings"
+      ]
+    },
+    {
+      "id": "03-04-implementation-design-record",
+      "phase": "03_Development_And_Implementation",
+      "title": "Implementation Design and Change Record",
+      "purpose": "Document what was built and deviations from approved design.",
+      "path": "templates/03_Development_And_Implementation/03-04-implementation-design-record.md",
+      "format": "md",
+      "fields": [
+        "Change ID, requirements, PR/commit and affected components",
+        "Before and after behavior; diagrams and contract changes",
+        "Implementation details, reuse and alternatives rejected",
+        "Data/schema migration, compatibility and rollback considerations",
+        "Permissions, security, performance and observability impact",
+        "Verification evidence, deviations, limitations and documentation updates"
+      ]
+    },
+    {
+      "id": "03-05-configuration-data-migration",
+      "phase": "03_Development_And_Implementation",
+      "title": "Configuration and Data Migration Plan",
+      "purpose": "Manage configuration and data change with verified rollback or recovery.",
+      "path": "templates/03_Development_And_Implementation/03-05-configuration-data-migration.md",
+      "format": "md",
+      "fields": [
+        "Source/target schemas, environment and data ownership",
+        "Mapping, transformation, validation, volume and dependency order",
+        "Preflight checks, dry run, backups and permissions",
+        "Migration execution, batching, restart/idempotency and monitoring",
+        "Reconciliation: counts, totals, samples, exceptions and evidence",
+        "Rollback or forward-fix criteria, cutover sequence, owner and sign-off"
+      ]
+    },
+    {
+      "id": "04-01-test-strategy-plan",
+      "phase": "04_Testing_And_UAT",
+      "title": "Test Strategy and Plan",
+      "purpose": "Define risk-based verification scope and readiness.",
+      "path": "templates/04_Testing_And_UAT/04-01-test-strategy-plan.md",
+      "format": "md",
+      "fields": [
+        "Scope, requirements, excluded areas and assumptions",
+        "Test levels: unit, integration, contract, E2E, regression, security, performance and accessibility as relevant",
+        "Environment, test data, role coverage and dependencies",
+        "Entry/exit criteria, coverage goals and severity definitions",
+        "Execution schedule, owners, tools and evidence storage",
+        "Defect triage, retest, risks and approval status"
+      ]
+    },
+    {
+      "id": "04-02-test-case-register",
+      "phase": "04_Testing_And_UAT",
+      "title": "Test Cases and Execution Register",
+      "purpose": "Track scenarios, expected results, observed results and evidence.",
+      "path": "templates/04_Testing_And_UAT/04-02-test-case-register.csv",
+      "format": "csv",
+      "fields": [
+        "test_id",
+        "requirement_ids",
+        "rule_ids",
+        "permission_ids",
+        "test_level",
+        "scenario",
+        "preconditions",
+        "test_data_ref",
+        "steps",
+        "expected_result",
+        "actual_result",
+        "environment",
+        "build_ref",
+        "execution_date",
+        "executor",
+        "status",
+        "evidence_ref",
+        "defect_id"
+      ]
+    },
+    {
+      "id": "04-03-defect-register",
+      "phase": "04_Testing_And_UAT",
+      "title": "Defect and Regression Register",
+      "purpose": "Track failures and verify fixes.",
+      "path": "templates/04_Testing_And_UAT/04-03-defect-register.csv",
+      "format": "csv",
+      "fields": [
+        "defect_id",
+        "test_id",
+        "title",
+        "environment",
+        "build_ref",
+        "reproduction_steps",
+        "expected",
+        "actual",
+        "severity",
+        "priority",
+        "owner",
+        "status",
+        "root_cause",
+        "fix_ref",
+        "retest_id",
+        "retest_result",
+        "evidence_ref"
+      ]
+    },
+    {
+      "id": "04-04-uat-plan-signoff",
+      "phase": "04_Testing_And_UAT",
+      "title": "UAT Plan and Sign-off",
+      "purpose": "Capture business validation and formal acceptance evidence.",
+      "path": "templates/04_Testing_And_UAT/04-04-uat-plan-signoff.md",
+      "format": "md",
+      "fields": [
+        "Business scenarios, roles, participants and environment",
+        "UAT cases and traceability to requirements",
+        "Execution instructions, data and evidence collection",
+        "Acceptance criteria and unresolved defects",
+        "Decision: accepted/conditional/rejected/pending; conditions and owner",
+        "Actual approver, date and source evidence; do not fabricate signatures"
+      ]
+    },
+    {
+      "id": "04-05-requirement-traceability-matrix",
+      "phase": "04_Testing_And_UAT",
+      "title": "Requirements Traceability Matrix (RTM)",
+      "purpose": "Map requirement through rules, design, implementation, test and release.",
+      "path": "templates/04_Testing_And_UAT/04-05-requirement-traceability-matrix.csv",
+      "format": "csv",
+      "fields": [
+        "requirement_id",
+        "rule_ids",
+        "permission_ids",
+        "design_refs",
+        "task_ids",
+        "implementation_refs",
+        "test_ids",
+        "test_status",
+        "evidence_refs",
+        "defect_ids",
+        "release_id",
+        "coverage_status",
+        "gap_or_waiver",
+        "owner"
+      ]
+    },
+    {
+      "id": "05-01-release-readiness-checklist",
+      "phase": "05_Release_And_Deployment",
+      "title": "Release Readiness Checklist",
+      "purpose": "Track evidence for release gates.",
+      "path": "templates/05_Release_And_Deployment/05-01-release-readiness-checklist.csv",
+      "format": "csv",
+      "fields": [
+        "check_id",
+        "category",
+        "check_description",
+        "required",
+        "owner",
+        "status",
+        "evidence_ref",
+        "blocker",
+        "waiver_ref",
+        "reviewed_at"
+      ]
+    },
+    {
+      "id": "05-02-deployment-runbook",
+      "phase": "05_Release_And_Deployment",
+      "title": "Deployment and Rollback Runbook",
+      "purpose": "Provide an executable, environment-specific release procedure.",
+      "path": "templates/05_Release_And_Deployment/05-02-deployment-runbook.md",
+      "format": "md",
+      "fields": [
+        "Release ID, approved artifact/commit, environment and authority",
+        "Preflight: credentials references, dependencies, capacity, health, backup and migration checks",
+        "Ordered deployment steps with commands, owner, expected result and abort condition",
+        "Database/data migration, configuration and service startup order",
+        "Smoke checks, monitoring, reconciliation and communication",
+        "Rollback triggers, steps, recovery evidence and escalation; actual execution log"
+      ]
+    },
+    {
+      "id": "05-03-release-notes",
+      "phase": "05_Release_And_Deployment",
+      "title": "Release Notes and Known Issues",
+      "purpose": "Communicate verified changes and compatibility impacts.",
+      "path": "templates/05_Release_And_Deployment/05-03-release-notes.md",
+      "format": "md",
+      "fields": [
+        "Version, release date and build/commit; status actual or planned",
+        "User-facing features and fixed defects linked to requirements",
+        "Breaking changes, migration, configuration and API changes",
+        "Security updates and access changes without exposing secrets",
+        "Known limitations, workarounds and support",
+        "Upgrade/rollback reference and verification evidence"
+      ]
+    },
+    {
+      "id": "05-04-cicd-environment-map",
+      "phase": "05_Release_And_Deployment",
+      "title": "CI/CD and Environment Map",
+      "purpose": "Document pipelines, artifact promotion and environment controls.",
+      "path": "templates/05_Release_And_Deployment/05-04-cicd-environment-map.md",
+      "format": "md",
+      "fields": [
+        "Environments and purposes; owners and access boundaries",
+        "Pipeline triggers, stages, checks, artifacts, tags and promotion path",
+        "Secrets references and credential management; no plaintext",
+        "Quality gates, required approvals and branch protections",
+        "Deploy verification, telemetry, rollback and recovery",
+        "Known automation gaps and manual steps"
+      ]
+    },
+    {
+      "id": "05-05-cutover-approval-log",
+      "phase": "05_Release_And_Deployment",
+      "title": "Cutover, Deployment and Approval Log",
+      "purpose": "Record actual release decisions, steps and evidence.",
+      "path": "templates/05_Release_And_Deployment/05-05-cutover-approval-log.csv",
+      "format": "csv",
+      "fields": [
+        "event_id",
+        "release_id",
+        "environment",
+        "step_or_decision",
+        "planned_at",
+        "actual_at",
+        "actor_role",
+        "status",
+        "result",
+        "evidence_ref",
+        "issue_ref",
+        "rollback_decision",
+        "approver",
+        "approval_ref"
+      ]
+    },
+    {
+      "id": "06-01-end-user-guide",
+      "phase": "06_Training_And_Handover",
+      "title": "End User Guide",
+      "purpose": "Enable users to perform real tasks by role.",
+      "path": "templates/06_Training_And_Handover/06-01-end-user-guide.md",
+      "format": "md",
+      "fields": [
+        "Audience, prerequisites, access and supported devices",
+        "Navigation map and glossary",
+        "Task walkthroughs: goal, role, steps, screenshots, expected result",
+        "Validation, common errors, exception and recovery paths",
+        "Privacy and appropriate use; what users may not do",
+        "FAQ, help channels and version applicability"
+      ]
+    },
+    {
+      "id": "06-02-admin-guide",
+      "phase": "06_Training_And_Handover",
+      "title": "Administrator Guide",
+      "purpose": "Document supported administrative and configuration tasks.",
+      "path": "templates/06_Training_And_Handover/06-02-admin-guide.md",
+      "format": "md",
+      "fields": [
+        "Admin roles and access request/approval",
+        "User/role lifecycle, configuration and permissions",
+        "Operational workflows, integrations, scheduled jobs and monitoring",
+        "Audit log review, data retention and safe maintenance",
+        "Backup/restore reference, troubleshooting and escalation",
+        "Changes requiring elevated authority and change control"
+      ]
+    },
+    {
+      "id": "06-03-training-plan-materials",
+      "phase": "06_Training_And_Handover",
+      "title": "Training Plan and Materials",
+      "purpose": "Prepare role-based onboarding and exercises.",
+      "path": "templates/06_Training_And_Handover/06-03-training-plan-materials.md",
+      "format": "md",
+      "fields": [
+        "Audience, learning objectives and prerequisites",
+        "Session agenda, duration, trainer and delivery format",
+        "Demo scenarios, safe practice data and exercises",
+        "Knowledge checks and expected answers/evidence",
+        "Accessibility, language and support resources",
+        "Attendance, feedback, follow-up and training completion"
+      ]
+    },
+    {
+      "id": "06-04-handover-checklist",
+      "phase": "06_Training_And_Handover",
+      "title": "Handover and Ownership Checklist",
+      "purpose": "Transfer assets, access, documentation and accountability.",
+      "path": "templates/06_Training_And_Handover/06-04-handover-checklist.csv",
+      "format": "csv",
+      "fields": [
+        "handover_id",
+        "asset_or_deliverable",
+        "location",
+        "version",
+        "from_role",
+        "to_role",
+        "access_verified",
+        "status",
+        "evidence_ref",
+        "known_gap",
+        "due_date",
+        "acceptance_ref"
+      ]
+    },
+    {
+      "id": "06-05-support-faq-service-catalog",
+      "phase": "06_Training_And_Handover",
+      "title": "Support FAQ and Service Catalog",
+      "purpose": "Help users and support teams route requests and resolve common problems.",
+      "path": "templates/06_Training_And_Handover/06-05-support-faq-service-catalog.md",
+      "format": "md",
+      "fields": [
+        "Supported services, scope, business hours and channels",
+        "Request categories, required information and ownership",
+        "FAQ: symptom, diagnosis, approved resolution and escalation",
+        "Known issues and workarounds",
+        "SLA reference, severity levels and escalation path",
+        "Feedback and knowledge-base maintenance"
+      ]
+    },
+    {
+      "id": "07-01-operations-runbook",
+      "phase": "07_Operation_And_Support",
+      "title": "Operations and Monitoring Runbook",
+      "purpose": "Enable routine operation and evidence-based troubleshooting.",
+      "path": "templates/07_Operation_And_Support/07-01-operations-runbook.md",
+      "format": "md",
+      "fields": [
+        "Service overview, dependencies, owners and environment links",
+        "Monitoring: signals, dashboards, alert thresholds, owners and response",
+        "Routine tasks, schedules, commands, safety checks and expected results",
+        "Troubleshooting: symptom, diagnostic steps, safe mitigation and escalation",
+        "Capacity, maintenance windows and change controls",
+        "Known failure modes, evidence log and revision history"
+      ]
+    },
+    {
+      "id": "07-02-sla-slo-escalation",
+      "phase": "07_Operation_And_Support",
+      "title": "SLA/SLO and Escalation Matrix",
+      "purpose": "Define service expectations and measurable ownership.",
+      "path": "templates/07_Operation_And_Support/07-02-sla-slo-escalation.csv",
+      "format": "csv",
+      "fields": [
+        "service_id",
+        "service_or_metric",
+        "metric_definition",
+        "target",
+        "measurement_window",
+        "source",
+        "coverage_hours",
+        "severity",
+        "response_target",
+        "resolution_target",
+        "owner",
+        "escalation_role",
+        "exception",
+        "status",
+        "approval_ref"
+      ]
+    },
+    {
+      "id": "07-03-backup-disaster-recovery",
+      "phase": "07_Operation_And_Support",
+      "title": "Backup, Restore and Disaster Recovery",
+      "purpose": "Define recovery capability and verify actual restore drills.",
+      "path": "templates/07_Operation_And_Support/07-03-backup-disaster-recovery.md",
+      "format": "md",
+      "fields": [
+        "Critical assets, dependencies and recovery scope",
+        "RPO/RTO targets, owner and approval status",
+        "Backup frequency, retention, encryption, isolation and monitoring",
+        "Restore procedure: prerequisites, steps, verification and rollback",
+        "Disaster scenarios, failover/failback and communications",
+        "Restore drill record: date, actual recovery time/data loss, evidence, gaps and owner"
+      ]
+    },
+    {
+      "id": "07-04-incident-problem-register",
+      "phase": "07_Operation_And_Support",
+      "title": "Incident and Problem Register",
+      "purpose": "Record incident timeline, impact, root cause and follow-up.",
+      "path": "templates/07_Operation_And_Support/07-04-incident-problem-register.csv",
+      "format": "csv",
+      "fields": [
+        "incident_id",
+        "problem_id",
+        "service",
+        "severity",
+        "detected_at",
+        "reported_by",
+        "impact",
+        "containment",
+        "restored_at",
+        "root_cause",
+        "corrective_action",
+        "preventive_action",
+        "owner",
+        "due_date",
+        "status",
+        "evidence_ref"
+      ]
+    },
+    {
+      "id": "07-05-maintenance-change-access-review",
+      "phase": "07_Operation_And_Support",
+      "title": "Maintenance, Change and Access Review Register",
+      "purpose": "Track ongoing improvements, patches, access reviews and approved changes.",
+      "path": "templates/07_Operation_And_Support/07-05-maintenance-change-access-review.csv",
+      "format": "csv",
+      "fields": [
+        "change_id",
+        "type",
+        "service",
+        "description",
+        "reason",
+        "risk",
+        "affected_roles_or_assets",
+        "planned_at",
+        "owner",
+        "approval_ref",
+        "backup_or_rollback_ref",
+        "verification_ref",
+        "status",
+        "review_due",
+        "last_reviewed"
+      ]
+    }
+  ]
+}
