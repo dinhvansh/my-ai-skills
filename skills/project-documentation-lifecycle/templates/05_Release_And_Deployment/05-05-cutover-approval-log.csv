@@ -1,0 +1,1 @@
+event_id,release_id,environment,step_or_decision,planned_at,actual_at,actor_role,status,result,evidence_ref,issue_ref,rollback_decision,approver,approval_ref

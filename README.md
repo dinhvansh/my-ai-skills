@@ -25,6 +25,18 @@ my-ai-skills/
 |---|---|---|
 | `project-documentation-cleanup` | Clean up and rewrite project Markdown documentation after development | Project handover, maintenance, AI onboarding |
 
+### Five core skills (recovery edition)
+
+| Skill | Purpose |
+|---|---|
+| [Requirement to Implementation](skills/requirement-to-implementation/SKILL.md) | Specification, implementation, verification |
+| [Clarify Project Business](skills/clarify-project-business/SKILL.md) | Business rules and material ambiguity |
+| [Ant Design Enterprise UI/UX](skills/ant-design-enterprise-ui-ux/SKILL.md) | Enterprise interface design and QA |
+| [Dashboard Design Best Practices](skills/dashboard-design-best-practices/SKILL.md) | Decision-first reporting and KPI governance |
+| [Project Documentation Lifecycle v2.0](skills/project-documentation-lifecycle/SKILL.md) | 8 phases, 40 templates, documentation governance and traceability |
+
+See [recovery status and limitations](CORE-SKILLS-RECOVERY.md) before adopting these editions.
+
 ## How To Use
 
 Copy the required skill folder into your target project.
