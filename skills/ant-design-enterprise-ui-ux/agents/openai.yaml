@@ -1,0 +1,15 @@
+interface:
+  display_name: Ant Design Enterprise UI/UX
+  short_description: Build Ant enterprise UI, reports, pivots, and AI tools
+  default_prompt: Use $ant-design-enterprise-ui-ux to develop an enterprise application
+    using appropriate Ant Design templates, components, tables, charts, pivots, and
+    AI interfaces.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
