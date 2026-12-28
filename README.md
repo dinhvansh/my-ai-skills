@@ -4,6 +4,10 @@ A personal skill library for AI-assisted software engineering, business analysis
 
 This repository is designed to store reusable `SKILL.md` files that can be used with tools such as Claude Code, Codex-style agents, or any AI coding assistant that supports project-specific instructions.
 
+## Animation and video
+
+[Animation Studio](skills/animation-studio/SKILL.md) coordinates 23 upstream skills from six pinned Git submodules. See the [installation guide and source list](skills/animation-studio/README.md) for Codex, Antigravity and Claude Code.
+
 ## Enterprise UI and browser skills
 
 | Skill | Purpose | Source |
